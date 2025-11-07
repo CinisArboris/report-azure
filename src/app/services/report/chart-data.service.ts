@@ -37,14 +37,14 @@ export class ChartDataService {
         label: 'Distribución de Builds',
         data: [metrics.succeeded, metrics.failed, metrics.canceled],
         backgroundColor: [
-          CHART_BACKGROUND_COLORS.SUCCESS,
-          CHART_BACKGROUND_COLORS.FAILED,
-          CHART_BACKGROUND_COLORS.CANCELED
+          'rgba(48, 197, 43, 0.85)',   // Success - más saturado
+          'rgba(254, 53, 53, 0.85)',   // Failed - más saturado
+          'rgba(219, 170, 23, 0.85)'   // Canceled - más saturado
         ],
         borderColor: [
-          CHART_BORDER_COLORS.SUCCESS,
-          CHART_BORDER_COLORS.FAILED,
-          CHART_BORDER_COLORS.CANCELED
+          '#30c52b',  // Success
+          '#fe3535',  // Failed
+          '#dbaa17'   // Canceled
         ],
         borderWidth: 2
       }]
@@ -60,15 +60,25 @@ export class ChartDataService {
       buildsByDay[day]++;
     });
 
-    // Usar gradiente de colores primarios para las barras
+    // Usar gradiente armónico de colores primarios para las barras
     const primaryColors = [
-      'rgba(137, 55, 255, 0.8)',  // Primary 500
-      'rgba(163, 112, 255, 0.8)', // Primary 400
-      'rgba(191, 164, 255, 0.8)', // Primary 300
-      'rgba(218, 204, 255, 0.8)', // Primary 200
-      'rgba(236, 228, 255, 0.8)', // Primary 100
-      'rgba(244, 240, 255, 0.8)', // Primary 50
-      'rgba(113, 0, 255, 0.8)'    // Primary 600
+      'rgba(137, 55, 255, 0.75)',  // Primary 500
+      'rgba(163, 112, 255, 0.75)', // Primary 400
+      'rgba(191, 164, 255, 0.75)', // Primary 300
+      'rgba(218, 204, 255, 0.75)', // Primary 200
+      'rgba(92, 130, 213, 0.75)',  // Blue 500 (armonía)
+      'rgba(255, 149, 10, 0.75)',  // Orange 500 (acento)
+      'rgba(113, 0, 255, 0.75)'    // Primary 600
+    ];
+
+    const borderColors = [
+      '#8937ff',  // Primary 500
+      '#a370ff',  // Primary 400
+      '#bfa4ff',  // Primary 300
+      '#daccff',  // Primary 200
+      '#5c82d5',  // Blue 500
+      '#ff950a',  // Orange 500
+      '#7100ff'   // Primary 600
     ];
 
     return {
@@ -77,8 +87,8 @@ export class ChartDataService {
         label: 'Builds por Día',
         data: buildsByDay,
         backgroundColor: primaryColors,
-        borderColor: '#8937ff',
-        borderWidth: 2
+        borderColor: borderColors,
+        borderWidth: 1.5
       }]
     };
   }

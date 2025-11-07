@@ -117,9 +117,9 @@ export const PIE_CHART_OPTIONS = {
       position: 'right' as const,
       labels: {
         usePointStyle: true,
-        padding: 18,
+        padding: 12,
         font: {
-          size: 13,
+          size: 11,
           family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
         },
         color: '#3d3d3d'
@@ -129,7 +129,7 @@ export const PIE_CHART_OPTIONS = {
       display: true,
       color: '#ffffff',
       font: {
-        size: 13,
+        size: 11,
         weight: 'bold' as const,
         family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
       },
@@ -140,21 +140,24 @@ export const PIE_CHART_OPTIONS = {
       }
     }
   },
-  aspectRatio: 1.8
+  aspectRatio: 1.2
 } as const;
 
 export const BAR_CHART_OPTIONS = {
   ...DEFAULT_CHART_OPTIONS,
-  aspectRatio: 3.5, // Gráfico más largo para mejor visualización
+  aspectRatio: 1.8, // Gráfico más compacto
   plugins: {
     ...DEFAULT_CHART_OPTIONS.plugins,
+    legend: {
+      display: false
+    },
     datalabels: {
       display: true,
       color: '#3d3d3d',
       anchor: 'end' as const,
       align: 'top' as const,
       font: {
-        size: 12,
+        size: 10,
         weight: 'bold' as const,
         family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
       },
