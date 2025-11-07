@@ -124,6 +124,20 @@ export const PIE_CHART_OPTIONS = {
         },
         color: '#3d3d3d'
       }
+    },
+    datalabels: {
+      display: true,
+      color: '#ffffff',
+      font: {
+        size: 13,
+        weight: 'bold' as const,
+        family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
+      formatter: (value: any, ctx: any) => {
+        const total = ctx.dataset.data.reduce((a: number, b: number) => a + b, 0);
+        const percentage = ((value / total) * 100).toFixed(1);
+        return percentage + '%';
+      }
     }
   },
   aspectRatio: 1.8
@@ -132,6 +146,23 @@ export const PIE_CHART_OPTIONS = {
 export const BAR_CHART_OPTIONS = {
   ...DEFAULT_CHART_OPTIONS,
   aspectRatio: 3.5, // Gráfico más largo para mejor visualización
+  plugins: {
+    ...DEFAULT_CHART_OPTIONS.plugins,
+    datalabels: {
+      display: true,
+      color: '#3d3d3d',
+      anchor: 'end' as const,
+      align: 'top' as const,
+      font: {
+        size: 12,
+        weight: 'bold' as const,
+        family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
+      formatter: (value: any) => {
+        return value > 0 ? value : '';
+      }
+    }
+  },
   scales: {
     y: {
       beginAtZero: true,
@@ -167,6 +198,26 @@ export const BAR_CHART_OPTIONS = {
 export const LINE_CHART_OPTIONS = {
   ...DEFAULT_CHART_OPTIONS,
   aspectRatio: 4, // Gráfico de línea más largo
+  plugins: {
+    ...DEFAULT_CHART_OPTIONS.plugins,
+    datalabels: {
+      display: true,
+      color: '#3d3d3d',
+      anchor: 'end' as const,
+      align: 'top' as const,
+      font: {
+        size: 11,
+        weight: 'bold' as const,
+        family: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+      },
+      formatter: (value: any) => {
+        return value + '%';
+      },
+      padding: {
+        top: 4
+      }
+    }
+  },
   scales: {
     y: {
       beginAtZero: true,

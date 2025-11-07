@@ -63,14 +63,16 @@ import { AppConfigService } from '../../core/config/app-config.service';
                 (repositoriesSelected)="onRepositoriesSelected($event)"
               />
             } @else {
-              <div class="selected-repositories">
-                <h3>{{ selectedRepositories().length }} Repositorio(s) Seleccionado(s):</h3>
-                <ul class="repository-names">
+              <div class="selected-repositories-compact">
+                <div class="repos-header">
+                  <span class="repos-count">{{ selectedRepositories().length }} Repositorio(s) Seleccionado(s)</span>
+                  <button (click)="clearRepositorySelection()" class="btn-change-repos">Cambiar Repositorios</button>
+                </div>
+                <div class="repository-chips">
                   @for (repo of selectedRepositories(); track repo.id) {
-                    <li>{{ repo.name }}</li>
+                    <span class="repo-chip">{{ repo.name }}</span>
                   }
-                </ul>
-                <button (click)="clearRepositorySelection()" class="btn-secondary">Cambiar Repositorios</button>
+                </div>
               </div>
 
               <div class="report-controls">
@@ -201,23 +203,60 @@ import { AppConfigService } from '../../core/config/app-config.service';
       font-weight: 600;
     }
 
-    .selected-repositories h3 {
-      margin: 0 0 0.5rem 0;
-      color: var(--color-primary-700);
-      font-size: 1.1rem;
+    .selected-repositories-compact {
+      padding: 1rem;
+      background: var(--color-white);
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--color-neutral-200);
+    }
+
+    .repos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .repos-count {
       font-weight: 600;
-    }
-
-    .repository-names {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 1rem 0;
-    }
-
-    .repository-names li {
-      padding: 0.375rem 0;
-      color: var(--color-neutral-700);
+      color: var(--color-primary-700);
       font-size: 0.9375rem;
+    }
+
+    .btn-change-repos {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--color-neutral-300);
+      border-radius: 6px;
+      background: var(--color-white);
+      color: var(--color-neutral-700);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .btn-change-repos:hover {
+      background: var(--color-neutral-50);
+      border-color: var(--color-primary-500);
+      color: var(--color-primary-700);
+    }
+
+    .repository-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .repo-chip {
+      display: inline-block;
+      padding: 0.375rem 0.75rem;
+      background: var(--color-primary-100);
+      color: var(--color-primary-700);
+      border-radius: 16px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      border: 1px solid var(--color-primary-200);
     }
 
     .report-controls {
