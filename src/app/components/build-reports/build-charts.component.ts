@@ -64,15 +64,21 @@ Chart.register(...registerables);
 
     .charts-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .chart-container {
       background: var(--color-white);
-      padding: 1.75rem;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
       border: 1px solid var(--color-neutral-200);
       transition: box-shadow 0.2s ease;
     }
@@ -86,25 +92,21 @@ Chart.register(...registerables);
     }
 
     .chart-container h3 {
-      margin: 0 0 1.25rem 0;
+      margin: 0 0 0.75rem 0;
       color: var(--color-neutral-900);
-      font-size: 1.125rem;
+      font-size: 1rem;
       font-weight: 600;
-      padding-bottom: 0.75rem;
-      border-bottom: 2px solid var(--color-neutral-100);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-neutral-200);
     }
 
     .chart-container canvas {
-      max-height: 600px;
+      max-height: 280px;
     }
 
-    /* Estilo especial para el gráfico de barras - más largo */
-    .bar-chart-container {
-      min-height: 400px;
-    }
-
+    /* Estilo especial para gráficos pie y bar - más compactos */
     .bar-chart-container canvas {
-      min-height: 350px;
+      max-height: 250px;
     }
   `]
 })
