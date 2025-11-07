@@ -1,0 +1,70 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  /* Primary Colors */
+  --color-primary-50: #f4f0ff;
+  --color-primary-100: #ece4ff;
+  --color-primary-200: #daccff;
+  --color-primary-300: #bfa4ff;
+  --color-primary-400: #a370ff;
+  --color-primary-500: #8937ff;
+  --color-primary-600: #7100ff;
+  --color-primary-700: #7300ff;
+  --color-primary-800: #6000da;
+  --color-primary-900: #46009b;
+  --color-primary-950: #2f007a;
+
+  /* Secondary Colors */
+  --color-orange-500: #ff950a;
+  --color-orange-600: #f17d00;
+  --color-blue-500: #5c82d5;
+  --color-blue-600: #4867c8;
+  --color-blue-700: #3a50ac;
+
+  /* Neutral Colors */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #efefef;
+  --color-neutral-200: #dcdcdc;
+  --color-neutral-300: #bdbdbd;
+  --color-neutral-400: #989898;
+  --color-neutral-500: #7c7c7c;
+  --color-neutral-600: #656565;
+  --color-neutral-700: #525252;
+  --color-neutral-800: #464646;
+  --color-neutral-900: #3d3d3d;
+  --color-neutral-950: #292929;
+
+  /* Status Colors */
+  --color-success-50: #f2fcf1;
+  --color-success-500: #30c52b;
+  --color-success-600: #209d1c;
+  --color-error-50: #fff1f1;
+  --color-error-100: #ffe0e0;
+  --color-error-500: #fe3535;
+  --color-error-600: #ec1616;
+  --color-warning-50: #fdfbe9;
+  --color-warning-100: #faf6c7;
+  --color-warning-500: #dbaa17;
+  --color-warning-600: #c08611;
+  --color-warning-800: #7d4c16;
+
+  /* Base Colors */
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-neutral-900);
+  background-color: var(--color-neutral-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

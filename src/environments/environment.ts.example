@@ -1,0 +1,8 @@
+export const environment = {
+  production: false,
+  azureOrganization: '',
+  azureToken: '',
+  defaultReportDays: 7,
+  cacheTimeoutMinutes: 15,
+  apiBaseUrl: 'https://dev.azure.com'
+};
